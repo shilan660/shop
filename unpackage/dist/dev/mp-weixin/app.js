@@ -2,7 +2,10 @@
 Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 const common_vendor = require("./common/vendor.js");
 if (!Math) {
-  "./pages/index/index.js";
+  "./pages/home/home.js";
+  "./pages/cate/cate.js";
+  "./pages/my/my.js";
+  "./pages/cart/cart.js";
 }
 const _sfc_main = {
   onLaunch: function() {

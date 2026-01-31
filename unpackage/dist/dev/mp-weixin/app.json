@@ -1,12 +1,43 @@
 {
   "pages": [
-    "pages/index/index"
+    "pages/home/home",
+    "pages/cate/cate",
+    "pages/my/my",
+    "pages/cart/cart"
   ],
   "window": {
-    "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "uni-app",
-    "navigationBarBackgroundColor": "#F8F8F8",
-    "backgroundColor": "#F8F8F8"
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "适老商城",
+    "navigationBarBackgroundColor": "#0088ff",
+    "backgroundColor": "#0088ff"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "/static/tab_icons/home.png",
+        "selectedIconPath": "/static/tab_icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/cate/cate",
+        "text": "分类",
+        "iconPath": "/static/tab_icons/cate.png",
+        "selectedIconPath": "/static/tab_icons/cate-active.png"
+      },
+      {
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "/static/tab_icons/cart.png",
+        "selectedIconPath": "/static/tab_icons/cart-active.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "/static/tab_icons/my.png",
+        "selectedIconPath": "/static/tab_icons/my-active.png"
+      }
+    ]
   },
   "usingComponents": {}
 }
