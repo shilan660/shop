@@ -1,25 +1,31 @@
+import { createSSRApp } from "vue";
+import App from "./App.vue";
+import { $http } from "@escook/request-miniprogram";
 
-// #ifndef VUE3
-import Vue from 'vue'
-import App from './App'
-
-Vue.config.productionTip = false
-
-App.mpType = 'app'
-
-const app = new Vue({
-    ...App
-})
-app.$mount()
-// #endif
-
-// #ifdef VUE3
-import { createSSRApp } from 'vue'
-import App from './App.vue'
 export function createApp() {
-  const app = createSSRApp(App)
+  const app = createSSRApp(App);
+  app.config.globalProperties.$http = $http;
+  $http.baseUrl = "https://api-hmugo-web.itheima.net";
+  // 这里$http不负责处理loading，只负责发送请求(loding等方法需要通过uni.showLoading等方法调用)
+  $http.beforeRequest = function (options) {
+    // do somethimg...
+    uni.showLoading({
+      title: "数据加载中...",
+    });
+  };
+  $http.afterRequest = function () {
+    // do somethimg...
+    uni.hideLoading();
+  };
+
+  uni.$showMsg = function (title="数据加载失败" , duration=1500) {
+    uni.showToast({
+      title: title,
+      icon: "none",
+      duration: duration,
+    });
+  };
   return {
-    app
-  }
+    app,
+  };
 }
-// #endif

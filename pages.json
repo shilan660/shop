@@ -24,10 +24,24 @@
 
     }
   }
-  
-
-
   ],
+  "subPackages": [{
+    "root" : "subpkg",
+    "pages" : [
+    {
+      "path": "goods_detail/goods_detail",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "floorDate/floorDate",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    }
+  ]
+  }],
   "tabBar": {
     "list" : [
       {
