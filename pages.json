@@ -1,95 +1,92 @@
 {
-	"pages": [
-  {
-    "path": "pages/home/home",
-    "style": {
-
+  "pages": [
+    {
+      "path": "pages/home/home",
+      "style": {}
+    },
+    {
+      "path": "pages/cate/cate",
+      "style": {}
+    },
+    {
+      "path": "pages/my/my",
+      "style": {}
+    },
+    {
+      "path": "pages/cart/cart",
+      "style": {}
     }
-  },
-  {
-    "path": "pages/cate/cate",
-    "style": {
-
-    }
-  },
-  {
-    "path": "pages/my/my",
-    "style": {
-
-    }
-  },
-  {
-    "path": "pages/cart/cart",
-    "style": {
-
-    }
-  }
   ],
-  "subPackages": [{
-    "root" : "subpkg",
-    "pages" : [
+  "subPackages": [
     {
-      "path": "goods_detail/goods_detail",
-      "style": {
-        "navigationBarTitleText": ""
-      }
-    },
-    {
-      "path": "floorDate/floorDate",
-      "style": {
-        "navigationBarTitleText": ""
-      }
-    },
-    {
-      "path": "search/search",
-      "style": {
-        "navigationBarTitleText": ""
-      }
-    },
-    {
-      "path": "goods_list/goods_list",
-      "style": {
-        "navigationBarTitleText": ""
-      }
+      "root": "subpkg",
+      "pages": [
+        {
+          "path": "goods_detail/goods_detail",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "floorDate/floorDate",
+          "style": {
+            "navigationBarTitleText": "",
+            "onReachBottomDistance": 150,
+            "backgroundColor": "#F8F8F8",
+            "enablePullDownRefresh": true
+          }
+        },
+        {
+          "path": "search/search",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "goods_list_spec/goods_list_spec",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        }
+      ]
     }
-  ]
-  }],
+  ],
   "tabBar": {
-    "list" : [
+    "list": [
       {
-        "pagePath" : "pages/home/home",
-        "text" : "首页",
-        "iconPath" : "/static/tab_icons/home.png",
-        "selectedIconPath" : "/static/tab_icons/home-active.png"
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "/static/tab_icons/home.png",
+        "selectedIconPath": "/static/tab_icons/home-active.png"
       },
       {
-        "pagePath" : "pages/cate/cate",
-        "text" : "分类",
-        "iconPath" : "/static/tab_icons/cate.png",
-        "selectedIconPath" : "/static/tab_icons/cate-active.png"
+        "pagePath": "pages/cate/cate",
+        "text": "分类",
+        "iconPath": "/static/tab_icons/cate.png",
+        "selectedIconPath": "/static/tab_icons/cate-active.png"
       },
       {
-        "pagePath" : "pages/cart/cart",
-        "text" : "购物车",
-        "iconPath" : "/static/tab_icons/cart.png",
-        "selectedIconPath" : "/static/tab_icons/cart-active.png"
+        "pagePath": "pages/cart/cart",
+        "text": "购物车",
+        "iconPath": "/static/tab_icons/cart.png",
+        "selectedIconPath": "/static/tab_icons/cart-active.png"
       },
       {
-        "pagePath" : "pages/my/my",
-        "text" : "我的",
-        "iconPath" : "/static/tab_icons/my.png",
-        "selectedIconPath" : "/static/tab_icons/my-active.png"    
-      }  
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "/static/tab_icons/my.png",
+        "selectedIconPath": "/static/tab_icons/my-active.png"
+      }
     ]
   },
 
-	"globalStyle": {
-		"navigationBarTextStyle": "white",
-		"navigationBarTitleText": "适老商城",
-		"navigationBarBackgroundColor": "#ff0000",
-		"backgroundColor": "#ff0000",
-		"app-plus": {
-			"background": "#ff0000"
-		}
-	}
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "适老商城",
+    "navigationBarBackgroundColor": "#ff0000",
+    "backgroundColor": "#ff0000",
+    "app-plus": {
+      "background": "#ff0000"
+    }
+  }
 }

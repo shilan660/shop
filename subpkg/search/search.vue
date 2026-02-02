@@ -18,6 +18,7 @@
 
     <view class="search-history-container">
       <view
+        @click="handleClick(item)"
         v-for="(item, index) in reverse_foreSearchList"
         :key="index"
         class="search-history-item"
@@ -27,7 +28,12 @@
     </view>
   </view>
   <view class="search-list" v-else>
-    <view v-for="item in searchList" :key="item.goods_id" class="search-item" @click="goToDetail(item)">
+    <view
+      v-for="item in searchList"
+      :key="item.goods_id"
+      class="search-item"
+      @click="goToDetail(item)"
+    >
       <view class="goods_name">
         {{ item.goods_name }}
       </view>
@@ -43,7 +49,7 @@ export default {
       searchText: "",
       timer: null,
       searchList: [],
-      foreSearchList: ["hello"]
+      foreSearchList: ["hello"],
     };
   },
   methods: {
@@ -52,20 +58,20 @@ export default {
       if (this.timer) {
         clearTimeout(this.timer);
       }
-       
-      this.timer = setTimeout(() => { 
-        
-        if (this.searchText.trim().length === 0 && this.searchText.trim() !== "") {
-          uni.$showMsg('请输入正确关键词');
-          return
+
+      this.timer = setTimeout(() => {
+        if (
+          this.searchText.trim().length === 0 &&
+          this.searchText.trim() !== ""
+        ) {
+          uni.$showMsg("请输入正确关键词");
+          return;
         }
         this.getSearchList();
       }, 500);
     },
     async getSearchList() {
-
       if (this.searchText.trim().length !== 0) {
-       
         const res = await this.$http.get("/api/public/v1/goods/qsearch", {
           query: this.searchText.trim(),
         });
@@ -76,45 +82,47 @@ export default {
       }
     },
     saveSearchHistory() {
-    const set = new Set(this.foreSearchList
-      .map(item => item.trim())  // Trim whitespace
-      .filter(item => item !== '')  // Remove empty strings
-    );
+      const set = new Set(
+        this.foreSearchList
+          .map((item) => item.trim()) // Trim whitespace
+          .filter((item) => item !== ""), // Remove empty strings
+      );
 
-    const trimmedSearchText = this.searchText.trim(); 
-    // 处理并清除输入中的无效字符
-    if (trimmedSearchText === '') return; // 如果输入为空，则不保存
-    // 删除相同搜索词，并添加新的
-    set.delete(trimmedSearchText);
-    set.add(trimmedSearchText);
-    this.foreSearchList = Array.from(set)
-    uni.setStorageSync('foreSearchList', JSON.stringify(this.foreSearchList)); 
-  },
-
+      const trimmedSearchText = this.searchText.trim();
+      // 处理并清除输入中的无效字符
+      if (trimmedSearchText === "") return; // 如果输入为空，则不保存
+      // 删除相同搜索词，并添加新的
+      set.delete(trimmedSearchText);
+      set.add(trimmedSearchText);
+      this.foreSearchList = Array.from(set);
+      uni.setStorageSync("foreSearchList", JSON.stringify(this.foreSearchList));
+    },
 
     clearSearchHistory() {
       this.foreSearchList = [];
-      uni.setStorageSync('foreSearchList', []); 
-      
+      uni.setStorageSync("foreSearchList", []);
     },
     goToDetail(item) {
       uni.navigateTo({
-        url: '/subpkg/goods_list/goods_list?query=' + this.searchText
-      })
-    }
+        url: "/subpkg/goods_list_spec/goods_list_spec?query=" + this.searchText,
+      });
+    },
+    handleClick(item) {
+      this.searchText = item;
+      this.handleInput()
+    },
   },
   computed: {
     reverse_foreSearchList() {
-      return [...this.foreSearchList].reverse()
-    }
+      return [...this.foreSearchList].reverse();
+    },
   },
   onLoad() {
     // 确保从本地存储获取的数据是正确的数组
-    const storedSearchList = uni.getStorageSync('foreSearchList') || [];
+    const storedSearchList = uni.getStorageSync("foreSearchList") || [];
     // 将存储的字符串数组解析为真正的数组
     this.foreSearchList = JSON.parse(storedSearchList);
-  }
-
+  },
 };
 </script>
 
