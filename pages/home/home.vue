@@ -1,4 +1,7 @@
 <template>
+  <view class="search-box">
+    <my-search :bgColor="bgColor" :radius="radius" @click="goToSearch"></my-search>   
+  </view>
   <view>
     <view class="swiper">
       <swiper :indicator-dots="true" :autoplay="true" :interval="3000">
@@ -46,7 +49,9 @@
       return {
         swiperList: [],
         navList: [],
-        floorList: []
+        floorList: [],
+        bgColor: '#c00000',
+        radius: 18,
       }
       
   },
@@ -84,7 +89,12 @@
         })
         this.floorList = res.message
 
-      }
+      },
+      goToSearch() {
+        uni.navigateTo({
+          url: "/subpkg/search/search",
+        });
+      },
   }
 
 }
@@ -173,5 +183,11 @@
   display: flex;
   padding-left: 10rpx;
 }
-
+.search-box {
+  position : sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
 </style>

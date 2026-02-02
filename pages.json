@@ -39,6 +39,18 @@
       "style": {
         "navigationBarTitleText": ""
       }
+    },
+    {
+      "path": "search/search",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "goods_list/goods_list",
+      "style": {
+        "navigationBarTitleText": ""
+      }
     }
   ]
   }],
@@ -74,10 +86,10 @@
 	"globalStyle": {
 		"navigationBarTextStyle": "white",
 		"navigationBarTitleText": "适老商城",
-		"navigationBarBackgroundColor": "#0088ff",
-		"backgroundColor": "#0088ff",
+		"navigationBarBackgroundColor": "#ff0000",
+		"backgroundColor": "#ff0000",
 		"app-plus": {
-			"background": "#0088ff"
+			"background": "#ff0000"
 		}
 	}
 }

@@ -1,19 +1,47 @@
 <template>
+  <my-search :bgColor="bgColor" :radius="radius" @click="goToSearch"></my-search>
   <view>
-    <view class="scroll-view-container"> 
-      <scroll-view class="left-scroll-view" scroll-y :style="{height: height + 'px'}">
+    <view class="scroll-view-container">
+      <scroll-view
+        class="left-scroll-view"
+        scroll-y
+        :style="{ height: height + 'px' }"
+      >
         <!-- 左侧分类项 -->
-        <view class="left-scroll-view-item" v-for="(item , index) in cateList" :key="item.cat_id" @click="leftClickHandle(item,index)" :class="{'active':item.active}">{{ item.cat_name }} </view>
-
+        <view
+          class="left-scroll-view-item"
+          v-for="(item, index) in cateList"
+          :key="item.cat_id"
+          @click="leftClickHandle(item, index)"
+          :class="{ active: item.active }"
+          >{{ item.cat_name }}
+        </view>
       </scroll-view>
-      <scroll-view class="right-scroll-view" scroll-y :style="{ height: height + 'px' }" :scroll-top="scrollTop">
-
+      <scroll-view
+        class="right-scroll-view"
+        scroll-y
+        :style="{ height: height + 'px' }"
+        :scroll-top="scrollTop"
+      >
         <!-- 二级分类标题 -->
-        <view class="right-title" v-for="(item) in cateListl2[active]" :key="item.cat_id">
+        <view
+          class="right-title"
+          v-for="item in cateListl2[active]"
+          :key="item.cat_id"
+        >
           / {{ item.cat_name }} /
           <view class="right-grid">
-            <view class="right-item" v-for="item2 in item.children" :key="item2.cat_id" @click="goToFloorDate(item2)">
-              <image :src="item2.cat_icon" class="right-item-img" mode="aspectFit"/>
+            <view
+              class="right-item"
+              v-for="item2 in item.children"
+              :key="item2.cat_id"
+              @click="goToFloorDate(item2)"
+            >
+              <image
+                :src="item2.cat_icon"
+                class="right-item-img"
+                mode="aspectFit"
+              />
               <text class="right-item-text">
                 {{ item2.cat_name }}
               </text>
@@ -29,48 +57,52 @@
 export default {
   data() {
     return {
-      height: uni.getSystemInfoSync().windowHeight,
-      cateList: [], 
+      height: uni.getSystemInfoSync().windowHeight - 50,
+      cateList: [],
       cateListl2: [],
       active: 0,
-      scrollTop: 0
+      scrollTop: 0,
+      bgColor: '#c00000',
+      radius: 18,
     };
   },
   onLoad() {
-    this.getCateList()
+    const sysInfo = uni.getSystemInfoSync();
+    // 可用高度 = 屏幕高度 - navigationBar高度 - tabBar高度 - 自定义的search组件高度
+    this.height = sysInfo.windowHeight - 50;
+    this.getCateList();
   },
   methods: {
     async getCateList() {
-      const { data: res } = await this.$http.get('/api/public/v1/categories')
-      if (res.meta.status !== 200) return uni.$showMsg()
-      this.cateList = res.message
-      this.cateListl2 = res.message.map(item => item.children)
-      console.log(this.cateListl2)
-      // 3. 为第一个分类项添加 active 类名
-      console.log(this.cateListl2[0])
-      this.cateList[0].active = true
-      console.log(this.cateList)
-
+      const { data: res } = await this.$http.get("/api/public/v1/categories");
+      if (res.meta.status !== 200) return uni.$showMsg();
+      this.cateList = res.message;
+      this.cateListl2 = res.message.map((item) => item.children);
+      this.cateList[0].active = true;
     },
     // 点击左侧分类项时触发的事件处理函数
-    leftClickHandle(item,index) {
+    leftClickHandle(item, index) {
       // 1. 先将所有分类项的 active 类名移除
-      this.cateList.forEach(item => item.active = false)
+      this.cateList.forEach((item) => (item.active = false));
       // 2. 为当前点击的分类项添加 active 类名
-      item.active = true
+      item.active = true;
       // 3. 更新 active 索引
-      this.active = index
-      console.log(this.active)
+      this.active = index;
       // 4. 滚动到对应的位置
-      this.scrollTop = this.scrollTop === 0 ? 1 : 0
+      this.scrollTop = this.scrollTop === 0 ? 1 : 0;
     },
     goToFloorDate(item) {
       uni.navigateTo({
-        url: '/subpkg/floorDate/floorDate?cat_id=' + item.cat_id
-      })
-    }
-  }
-}
+        url: "/subpkg/floorDate/floorDate?cat_id=" + item.cat_id,
+      });
+    },
+    goToSearch() {
+      uni.navigateTo({
+        url: "/subpkg/search/search",
+      });
+    },
+  },
+};
 </script>
 
 <style lang="scss">
@@ -81,7 +113,6 @@ export default {
 .left-scroll-view {
   height: 80rpx;
   line-height: 80rpx;
-
 }
 .scroll-view-container {
   display: flex;
@@ -102,7 +133,7 @@ export default {
 
         // 渲染激活项左侧的红色指示边线
         &::before {
-          content: ' ';
+          content: " ";
           display: block;
           width: 3px;
           height: 30px;
@@ -139,7 +170,7 @@ export default {
 
 .right-title::before,
 .right-title::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   width: 80rpx;
@@ -189,5 +220,4 @@ export default {
   background-color: #f5f5f5;
   border-radius: 12rpx;
 }
-
 </style>
