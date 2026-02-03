@@ -12,7 +12,7 @@ export default {
     return {
       queryObj: {
         query: "",
-        cid: "",
+        cat_id: "",
         page: 1,
         pageSize: 10,
       },
@@ -44,7 +44,7 @@ export default {
   },
   onLoad(option) {
     this.queryObj.query = option.query || "";
-    this.queryObj.cid = option.cid || "";
+    this.queryObj.cat_id = option.cat_id || "";
     this.getGoodsList();
   },
   onReachBottom() {
