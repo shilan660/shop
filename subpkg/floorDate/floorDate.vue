@@ -1,6 +1,6 @@
 <template>
   <view>
-    <view v-for="(item, index) in goods_list" :key="index" @click="goToDetail(item)">
+    <view v-for="(item, index) in goods_list" :key="index">
       <my-goods :item="item"></my-goods>
     </view>
   </view>
@@ -35,11 +35,6 @@ export default {
       this.total = res.data.message.total;
       console.log(this.goods_list);
       this.isLoading = false;
-    },
-    goToDetail(item) {
-      uni.navigateTo({
-        url: "/subpkg/goods_detail/goods_detail?goods_id=" + item.goods_id,
-      });
     },
   },
   onLoad(option) {

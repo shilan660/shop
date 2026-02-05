@@ -49,8 +49,14 @@
     "quickapp" : {},
     /* 快应用特有相关 */
     "mp-weixin" : {
+
         /* 小程序特有相关 */
         "appid" : "wxde91ae0dd76d1523",
+        "permission": {
+            "scope.address": {
+            "desc": "用于获取您的收货地址"
+        }
+  },
         "setting" : {
             "urlCheck" : true,
             "checkSiteMap" : false

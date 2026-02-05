@@ -25,19 +25,23 @@
           {{ goods_info.goods_name }}
         </view>
         <view class="like">
-          <uni-icons :type="this.isLiked ? 'heart-filled' : 'heart'" size="24" color="red"       @click="addLike"></uni-icons>
+          <uni-icons :type="this.isLiked ? 'heart-filled' : 'heart'" size="24" color="red" @click="addLike"></uni-icons>
         </view>
       </view>
 
-      <view class="yf">快递: 免运费 </view>
+      <view class="yf">快递: 免运费 --{{ cart.length }}</view>
     </view>
   </view>
   <rich-text :nodes="goods_info.goods_introduce"></rich-text>
-  <uni-goods-nav :fill="true" @click="handleClick" @buyClick="handleBuyClick" :options="options" :buttonGroup="buttonGroup" class="goods-nav"></uni-goods-nav>
+  <uni-goods-nav :fill="true" @click="handleClick" @buttonClick="handleButtonClick" :options="options" :buttonGroup="buttonGroup" class="goods-nav"></uni-goods-nav>
   </view>
 </template>
 
 <script>
+import { mapState } from "vuex";
+import { mapMutations } from "vuex";
+import { mapGetters } from "vuex";
+
 export default {
   data() {
     return {
@@ -51,7 +55,7 @@ export default {
       {
         icon: "cart",
         text: "购物车",
-        info: 2
+        info: 0
       }
       ],
       buttonGroup: [
@@ -87,7 +91,6 @@ export default {
       const res = await this.$http.get("/api/public/v1/goods/detail", {
         goods_id,
       });
-      console.log(res);
       if (res.statusCode !== 200) return uni.$http.showMsg("获取商品详情失败");
       // 处理商品介绍中的HTML标签
       res.data.message.goods_introduce = res.data.message.goods_introduce.replace(/<img/g, '<img style="display:block;margin:0 auto;"').replace(/webp/g, 'jpg');
@@ -96,15 +99,48 @@ export default {
     addLike() { 
       this.isLiked = !this.isLiked
     },
+    setTabBarBadge() {
+      uni.setTabBarBadge({
+        index: 2,
+        text: "",
+      });
+    },
     handleClick(e) {
-      
-      // console.log(e.content.icon);
       if(e.content.icon === "cart") {
         uni.switchTab({
           url: "/pages/cart/cart",
         });
       }
     },
+    handleButtonClick(e) {
+      if(e.content.text === "加入购物车") {
+        this.addToCart({
+          goods_id: this.goods_info.goods_id,
+          goods_name: this.goods_info.goods_name,
+          goods_price: this.goods_info.goods_price,
+          goods_count: 1,
+          goods_small_logo: this.goods_info.goods_small_logo,
+          goods_state: false,
+        });
+      }
+    },
+    ...mapMutations('m_cart', ['addToCart']),
+  },
+  computed: {
+    ...mapState("m_cart", ["cart"]),
+    ...mapGetters("m_cart", ["totalCount"]),
+    
+  },
+  watch: {
+    totalCount: {
+      handler(newVal) {
+        const findResult = this.options.find((item) => item.icon === "cart");
+        if(findResult) {
+          findResult.info = newVal;
+        }
+      },
+      immediate: true,
+    }
   },
   onLoad(option) {
     const goods_id = option.goods_id;
@@ -135,7 +171,6 @@ swiper {
 
 .price {
   font-size: 40rpx;
-  font-weight: bold;
   color: #ff0000;
 }
 
