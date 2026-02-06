@@ -17,7 +17,7 @@
       </view>
 
       <!-- 结算按钮 -->
-      <view class="settle-btn"> 结算({{ totalCount }}) </view>
+      <view class="settle-btn" @click="navigateToSettle"> 结算({{ totalCount }}) </view>
     </view>
   </view>
 </template>
@@ -30,25 +30,84 @@ export default {
   mixins: [tabbarBadge],
   data() {
     return {
-
+      time: 3,
+      timer: null,
     };
-    
   },
   
   methods: {
+    ...mapMutations("m_cart", ["toggleAll"]),  
+    ...mapMutations("m_user", ["setRedirectInfo"]),  
     // 切换全选
-    ...mapMutations("m_cart", ["toggleAll"]),
     changeAllState() {
       console.log(!this.isAllSelected)
       this.toggleAll(!this.isAllSelected);
       this.setTabBarBadge();
     },
+    // 导航到结算页面
+    navigateToSettle() {
+      if (!this.totalCount) return uni.$showMsg("请选择商品");
+      if (!this.token) return this.loginTime();
+      if (!this.createDetailAddress) return uni.$showMsg("请选择收货地址");
+      this.payOrder()
+    },
+    async payOrder() {
+      const orderInfo = {
+
+        // order_price: this.totalPrice,
+        order_price: 0.01,
+        consignee_addr: this.addressList.find((item) => item.isDefault),
+        goods: this.cart.filter((item) => item.goods_state).map((item) => ({
+          goods_id: item.goods_id,
+          goods_number: item.goods_count,
+          goods_price: item.goods_price,
+        })),
+      }
+      const {data : res} = await this.$http.post('/api/public/v1/my/orders/create', orderInfo);
+      if (res.code !== 200) {
+        uni.$showMsg("创建订单失败!");
+      }
+      console.log(res)
+      console.log(this.token)
+    },
+    // showtips
+    showTips(seconds) {
+      uni.showToast({
+        title: '请登录后再结算! ' + seconds + ' 秒后跳转登录页',
+        icon: "none",
+        mask: true,
+        duration: 1500,
+      });
+    },
+    // 倒计时
+    loginTime() {
+      if (this.timer) clearInterval(this.timer);
+      this.showTips(this.time);
+      this.timer = setInterval(() => {
+        this.time--;
+        if (this.time <= 0) {
+          clearInterval(this.timer);
+          this.time = 3;
+          uni.switchTab({
+            url: "/pages/my/my",
+            success: () => {
+              this.setRedirectInfo({
+                type: "switchTab",
+                url: "/pages/cart/cart",
+              });
+            },
+          });
+        } else {
+          this.showTips(this.time);
+        }
+      }, 1000);
+    }, 
   },
   computed: {
-    ...mapGetters("m_cart", ["totalCount"]),
-    ...mapGetters("m_cart", ["totalPrice"]),
-    ...mapGetters("m_cart", ["totalAllPrice"]),
-    ...mapGetters("m_cart", ["isAllSelected"]),
+    ...mapGetters("m_cart", ["totalCount", "totalAllPrice", "isAllSelected", "totalPrice"]),
+    ...mapGetters("m_user", ["createDetailAddress"]),
+    ...mapState("m_user", ["token", "addressList"]),
+    ...mapState("m_cart", ["cart"]),
   },
 };
 </script>

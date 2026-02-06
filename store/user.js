@@ -30,9 +30,43 @@ export default {
           isDefault: true,
         },
       ],
+      token: JSON.parse(uni.getStorageSync("token") || "null"),
+      userImg: JSON.parse(uni.getStorageSync("userImg") || "null"),
+      userName: JSON.parse(uni.getStorageSync("userName") || "null"),
+      redirectInfo: null,
     };
   },
   mutations: {
+    // 设置重定向信息
+    setRedirectInfo(state, info) {
+      state.redirectInfo = info;
+    },
+    // 退出登录
+    logout(state) {
+      this.commit("m_user/setToken", "");
+      this.commit("m_user/updateUserImg", "");
+      this.commit("m_user/updateUserName", "");
+    },
+    updateUserImg(state, avatarUrl) {
+      state.userImg = avatarUrl;
+      // } else if (content_style === "name") {
+      //   state.userName = userInfo.nickName;
+      // }
+      this.commit("m_user/saveUserInfoToStorage", "img");
+      console.log(state.userImg);
+    },
+    updateUserName(state, userName) {
+      state.userName = userName;
+      this.commit("m_user/saveUserInfoToStorage", "name");
+      console.log(state.userName);
+    },
+    saveUserInfoToStorage(state, content_style) {
+      if (content_style === "img") {
+        uni.setStorageSync("userImg", JSON.stringify(state.userImg));
+      } else if (content_style === "name") {
+        uni.setStorageSync("userName", JSON.stringify(state.userName));
+      }
+    },
     addAddress(state, address) {
       const newAddr = { ...address, id: Date.now().toString() };
 
@@ -89,6 +123,15 @@ export default {
       }
 
       saveList(state.addressList);
+    },
+    setToken(state, token) {
+      state.token = token;
+      this.commit("m_user/saveToken");
+      console.log(state.token);
+      console.log(JSON.stringify(state.token));
+    },
+    saveToken(state) {
+      uni.setStorageSync("token", JSON.stringify(state.token));
     },
   },
 

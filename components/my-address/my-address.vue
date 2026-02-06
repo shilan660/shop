@@ -70,7 +70,6 @@ methods: {
   // 点整条：选择地址（设为默认 + 通知父组件 + 可选返回上一页）
   selectAddress(item) {
     if (!item || !item.id) return
-
     // 1) 设为默认（这样购物车结算页直接用 defaultAddress 就行）
     this.setDefaultAddress(item.id)
 
@@ -90,15 +89,9 @@ methods: {
   // 点右侧电话+箭头：进入详情/编辑（你需要有对应页面）
   goDetail(item) {
     if (!item || !item.id) return
-
-    // ✅ 如果你已经有编辑页：推荐跳转（把路径换成你的实际页面）
-    // uni.navigateTo({ url: `/pages/address/edit?id=${item.id}` })
-
-    // ✅ 如果你暂时还没做编辑页：先做一个“快速编辑”占位
-    // 例如：直接设为默认但不返回
     this.addNewAddress()
 
-    // ✅ 最简单：先弹个提示，证明点得动
+    // 最简单：先弹个提示，证明点得动
     uni.showToast({ title: "进入地址详情/编辑", icon: "none" })
   },
 
@@ -113,6 +106,7 @@ methods: {
         district: res.countyName,
         address: res.detailInfo,
         isDefault: (this.addressList?.length || 0) === 0,
+
       };
       this.addAddress(newAddress);
       uni.showToast({ title: "地址添加成功", icon: "success" });
@@ -145,7 +139,8 @@ methods: {
     this.setDefaultAddress(addressId);
     uni.showToast({ title: "已设为默认地址", icon: "success" });
   },
-}
+  },
+
 
 };
 </script>
