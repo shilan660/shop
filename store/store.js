@@ -6,16 +6,14 @@ const store = createStore({
   state() {
     return {
       total: 0,
-    }
+    };
   },
   modules: {
     m_user: moduleUser,
-    m_cart : moduleCart
+    m_cart: moduleCart,
   },
   mutations: {
-    // addTotal(state) {
-    //   state.total++;
-    // }
+
   },
 });
 export default store;

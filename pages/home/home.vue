@@ -52,7 +52,7 @@ import tabbarBadge from "@/maxins/tabbar-badge.js";
         swiperList: [],
         navList: [],
         floorList: [],
-        bgColor: '#c00000',
+        bgColor: 'white',
         radius: 18,
       }
       

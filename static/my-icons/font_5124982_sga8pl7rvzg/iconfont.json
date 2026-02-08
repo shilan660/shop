@@ -1,0 +1,37 @@
+{
+  "id": "5124982",
+  "name": "shop",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "451567",
+      "name": "待发货",
+      "font_class": "daifahuo",
+      "unicode": "e649",
+      "unicode_decimal": 58953
+    },
+    {
+      "icon_id": "1103356",
+      "name": "分期商城－待收货",
+      "font_class": "daishouhuofuben",
+      "unicode": "e6b1",
+      "unicode_decimal": 59057
+    },
+    {
+      "icon_id": "11521284",
+      "name": "售后",
+      "font_class": "shouhou",
+      "unicode": "e773",
+      "unicode_decimal": 59251
+    },
+    {
+      "icon_id": "16053381",
+      "name": "已完成",
+      "font_class": "yiwancheng",
+      "unicode": "e65c",
+      "unicode_decimal": 58972
+    }
+  ]
+}

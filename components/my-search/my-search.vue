@@ -1,7 +1,11 @@
 <template>
-  <view class="my-search-container" :style="{ backgroundColor: bgColor}" @click="handleClick">
+  <view
+    class="my-search-container"
+    :style="{ backgroundColor: bgColor }"
+    @click="handleClick"
+  >
     <!-- 使用 view 组件模拟 input 输入框的样式 -->
-    <view class="my-search-box" :style="{ borderRadius: radius + 'px'}">
+    <view class="my-search-box" :style="{ borderRadius: radius + 'px' }">
       <uni-icons type="search" size="17"></uni-icons>
       <text class="placeholder">搜索</text>
     </view>
@@ -18,12 +22,12 @@ export default {
   props: {
     bgColor: {
       type: String,
-      default: '#c00000'
+      default: "white",
     },
     radius: {
       type: Number,
-      default: 18 
-    }
+      default: 18,
+    },
   },
   methods: {
     handleInput() {
@@ -35,7 +39,7 @@ export default {
     },
     handleClick() {
       // 处理点击事件，例如触发搜索操作
-      this.$emit('click')
+      this.$emit("click");
     },
   },
 };
@@ -43,7 +47,6 @@ export default {
 
 <style lang="scss">
 .my-search-container {
-
   height: 50px;
   padding: 0 10px;
   display: flex;
@@ -52,7 +55,7 @@ export default {
 
 .my-search-box {
   height: 36px;
-  background-color: #ffffff;
+  background-color: #f7f7f7;
 
   width: 100%;
   display: flex;

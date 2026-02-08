@@ -15,6 +15,12 @@
     {
       "path": "pages/cart/cart",
       "style": {}
+    },
+    {
+      "path": "pages/elder/elder",
+      "style": {
+        "navigationBarTitleText": ""
+      }
     }
   ],
   "subPackages": [
@@ -47,6 +53,84 @@
           "style": {
             "navigationBarTitleText": ""
           }
+        },
+        {
+          "path": "wait_settle/wait_settle",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "wait_send/wait_send",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "wait_receive/wait_receive",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "finish/finish",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "after/after",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "like_shop/like_shop",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "like_goods/like_goods",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "focus_goods/focus_goods",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "foot/foot",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "all_order/all_order",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "all_goods/all_goods",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "all_address/all_address",
+          "style": {
+            "navigationBarTitleText": ""
+          }
+        },
+        {
+          "path": "customer_service/customer_service",
+          "style": {
+            "navigationBarTitleText": ""
+          }
         }
       ]
     }
@@ -72,6 +156,12 @@
         "selectedIconPath": "/static/tab_icons/cart-active.png"
       },
       {
+        "pagePath": "pages/elder/elder",
+        "text": "长者",
+        "iconPath": "/static/tab_icons/elder.png",
+        "selectedIconPath": "/static/tab_icons/elder-active.png"
+      },
+      {
         "pagePath": "pages/my/my",
         "text": "我的",
         "iconPath": "/static/tab_icons/my.png",
@@ -81,10 +171,10 @@
   },
 
   "globalStyle": {
-    "navigationBarTextStyle": "white",
+    "navigationBarTextStyle": "black",
     "navigationBarTitleText": "晚晴家",
-    "navigationBarBackgroundColor": "#ff0000",
-    "backgroundColor": "#ff0000",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f7f7f7",
     "app-plus": {
       "background": "#ff0000"
     }

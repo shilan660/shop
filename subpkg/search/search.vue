@@ -109,7 +109,7 @@ export default {
     },
     handleClick(item) {
       this.searchText = item;
-      this.handleInput()
+      this.handleInput();
     },
   },
   computed: {
@@ -133,7 +133,11 @@ export default {
   left: 0;
   right: 0;
   z-index: 999;
+  background-color: white;
+  padding: 10px;
 }
+
+
 
 .search-item:last-child {
   border-bottom: none;

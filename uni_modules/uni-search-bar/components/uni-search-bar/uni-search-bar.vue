@@ -240,7 +240,7 @@
 		flex-direction: row;
 		position: relative;
 		padding: 10px;
-		background-color: #c00000;
+		background-color: white;
 	}
 
 	.uni-searchbar__box {

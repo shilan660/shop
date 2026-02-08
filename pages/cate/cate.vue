@@ -64,7 +64,7 @@ export default {
       cateListl2: [],
       active: 0,
       scrollTop: 0,
-      bgColor: '#c00000',
+      bgColor: 'white',
       radius: 18,
     };
   },
