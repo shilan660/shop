@@ -131,6 +131,12 @@
           "style": {
             "navigationBarTitleText": ""
           }
+        },
+        {
+          "path": "user_profile/user_profile",
+          "style": {
+            "navigationBarTitleText": ""
+          }
         }
       ]
     }

@@ -1,10 +1,5 @@
 <template>
   <view>
-    <!-- 地址管理标题 -->
-    <view class="address-header">
-      <text class="title">收货地址</text>
-      <button type="primary" size="mini" @click="addNewAddress">添加新地址</button>
-    </view>
 
     <!-- 地址列表 -->
     <view class="address-list" v-if="addressList && addressList.length > 0">

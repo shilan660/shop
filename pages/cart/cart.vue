@@ -1,5 +1,6 @@
 <template>
-  <view v-if="totalAllCount > 0">
+  <!-- ✅ 只有登录且有商品才显示购物车 -->
+  <view v-if="hasCartToShow">
     <my-address></my-address>
 
     <view class="cart-title">
@@ -8,13 +9,13 @@
       </view>
       <text>购物车</text>
     </view>
+
     <view class="cart-content">
       <uni-swipe-action>
         <block v-for="(item, index) in cart" :key="index">
           <uni-swipe-action-item
             :right-options="options"
             @click="swipeActionClickHandler(item)"
-            :disabled="false"
           >
             <my-goods
               :item="item"
@@ -25,17 +26,22 @@
             ></my-goods>
           </uni-swipe-action-item>
         </block>
-        <!-- focus -->
       </uni-swipe-action>
     </view>
+
     <my-settle></my-settle>
   </view>
+
+  <!-- ✅ 未登录 或 登录但无商品 都显示空状态 -->
   <view v-else>
     <view class="empty-cart">
       <view class="empty-icon-container">
         <uni-icons type="cart-filled" size="80" color="#ffd700"></uni-icons>
       </view>
-      <text class="tip-text">空空如也~</text>
+
+      <text class="tip-text">
+        {{ isLogin ? "空空如也~" : "登录后才能查看购物车哦~" }}
+      </text>
     </view>
   </view>
 </template>
@@ -43,40 +49,45 @@
 <script>
 import { mapState, mapGetters, mapMutations } from "vuex";
 import tabbarBadge from "@/maxins/tabbar-badge.js";
+
 export default {
   mixins: [tabbarBadge],
+
   data() {
     return {
       options: [
         {
           text: "删除",
-          style: {
-            backgroundColor: "#ff4949",
-          },
+          style: { backgroundColor: "#ff4949" },
         },
         {
           text: "加入收藏",
-          style: {
-            backgroundColor: "#ff9900",
-          },
+          style: { backgroundColor: "#ff9900" },
         },
       ],
     };
   },
+
   computed: {
+    // 购物车
     ...mapState("m_cart", ["cart"]),
     ...mapGetters("m_cart", ["totalAllCount", "totalCount"]),
-  },
-  methods: {
-    handleChange(e) {
-      // console.log(e);
-      if (e.type === "changeCount") {
-        this.updateGoodsCount(e);
-      } else if (e.type === "changeState") {
-        this.toggleGoodsState(e);
-      }
-      this.setTabBarBadge();
+
+    // 用户
+    ...mapState("m_user", ["token"]),
+
+    // 是否登录
+    isLogin() {
+      return !!this.token;
     },
+
+    // 是否显示购物车内容
+    hasCartToShow() {
+      return this.isLogin && this.totalAllCount > 0;
+    },
+  },
+
+  methods: {
     ...mapMutations("m_cart", [
       "toggleGoodsState",
       "updateGoodsCount",
@@ -84,13 +95,29 @@ export default {
       "toggleAll",
     ]),
 
+    // 修改数量或选中状态
+    handleChange(e) {
+      // 未登录直接阻止
+      if (!this.isLogin) {
+        return;
+      }
+
+      if (e.type === "changeCount") {
+        this.updateGoodsCount(e);
+      } else if (e.type === "changeState") {
+        this.toggleGoodsState(e);
+      }
+
+      this.setTabBarBadge();
+    },
+
+    // 左滑删除
     swipeActionClickHandler(goods) {
-      console.log(goods);
-      console.log(this.cart);
-      console.log(this.totalCount);
+      if (!this.isLogin) {
+        return;
+      }
 
       this.removeSelectedGoods(goods);
-      console.log(this.totalCount);
       this.setTabBarBadge();
     },
   },
@@ -120,6 +147,7 @@ export default {
   color: #333333;
   font-weight: 500;
 }
+
 .empty-cart {
   display: flex;
   flex-direction: column;
