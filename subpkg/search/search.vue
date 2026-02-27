@@ -30,12 +30,12 @@
   <view class="search-list" v-else>
     <view
       v-for="item in searchList"
-      :key="item.goods_id"
+      :key="item.goodsId"
       class="search-item"
       @click="goToDetail(item)"
     >
       <view class="goods_name">
-        {{ item.goods_name }}
+        {{ item.goodsName }}
       </view>
       <uni-icons type="right" size="20" />
     </view>
@@ -72,7 +72,7 @@ export default {
     },
     async getSearchList() {
       if (this.searchText.trim().length !== 0) {
-        const res = await this.$http.get("/api/public/v1/goods/qsearch", {
+        const res = await this.$http.get("/admin/search/suggest", {
           query: this.searchText.trim(),
         });
         if (res.statusCode !== 200) return uni.$showMsg();

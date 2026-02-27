@@ -7,14 +7,14 @@
       <swiper :indicator-dots="true" :autoplay="true" :interval="3000">
         <swiper-item v-for="(item,i) in swiperList" :key="i">
           <navigator :url="'/subpkg/goods_detail/goods_detail?goods_id=' + item.goods_id">
-            <image :src="item.image_src" mode="aspectFill"></image>
+            <image :src="item.imageSrc" mode="aspectFill"></image>
           </navigator>
         </swiper-item>
       </swiper>
     </view>
     <view class="nav-list">
       <view class="nav-item" v-for="(item, i) in navList" :key="i" @click="navClickHandle(item)">
-        <image :src="item.image_src" class="nav-img"></image>
+        <image :src="item.imageSrc" class="nav-img"></image>
       </view>
     </view>
     <view class="floor-list">
@@ -33,7 +33,6 @@
               <view>
                 <image :src="item2.image_src" mode="widthFix" :style="{width: item2.image_width + 'rpx'}"></image>
               </view>
-              
             </navigator>
           </view>
         </view>
@@ -64,13 +63,18 @@ import tabbarBadge from "@/maxins/tabbar-badge.js";
   },
     methods: {
       async getSwiperList() {
-        const { data : res} = await this.$http.get('/api/public/v1/home/swiperdata')
+        const { data: res } = await this.$http.get('/admin/home/banner')
+        console.log(res)
+        console.log(1)
         if(res.meta.status !== 200) return uni.$showMsg()
         this.swiperList = res.message
       },
       async getNavList() {
-        const { data : res} = await this.$http.get('/api/public/v1/home/catitems')
-        if(res.meta.status !== 200) return uni.$showMsg()
+        const { data : res} = await this.$http.get('/admin/home/categoryList')
+        if (res.meta.status !== 200) return uni.$showMsg()
+        console.log(1)
+        console.log(res.meta.status)
+        console.log(res.message)
         this.navList = res.message
       },
       navClickHandle(item) {
@@ -81,11 +85,13 @@ import tabbarBadge from "@/maxins/tabbar-badge.js";
         } 
       },
       async getFloorList() {
-        const { data : res} = await this.$http.get('/api/public/v1/home/floordata')
+        const { data: res } = await this.$http.get('/admin/home/floordata')
         if(res.meta.status !== 200) return uni.$showMsg()
-
+        console.log(2)
+        console.log(res)
         res.message.forEach(item => {
           item.product_list.forEach(item2 => {
+            console.log(item2)
             item2.navigator_url = '/subpkg/floorDate/floorDate?' + item2.navigator_url.split('?')[1]
           })
         })

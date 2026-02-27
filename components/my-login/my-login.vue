@@ -103,10 +103,10 @@ async saveUserInfo() {
     }
 
     // 2) 发给后端换 token（示例）
-    const { data: loginResult } = await this.$http.post('/api/public/v1/users/wxlogin', { code })
+    const { data: loginResult } = await this.$http.post('/admin/user/wxlogin', { code })
 
     console.log("后端返回：", loginResult);
-  this.setToken('Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjIzLCJpYXQiOjE1NjQ3MzAwNzksImV4cCI6MTAwMTU2NDczMDA3OH0.YPt-XeLnjV-_1ITaXGY2FhxmCe4NvXuRnRB8OMCfnPo');
+    this.setToken(loginResult.data.token);
     if (this.redirectInfo) {
       this.navigateback(this.redirectInfo);
       this.setRedirectInfo(null);

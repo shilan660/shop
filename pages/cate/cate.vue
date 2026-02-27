@@ -11,10 +11,10 @@
         <view
           class="left-scroll-view-item"
           v-for="(item, index) in cateList"
-          :key="item.cat_id"
+          :key="item.catId"
           @click="leftClickHandle(item, index)"
           :class="{ active: item.active }"
-          >{{ item.cat_name }}
+          >{{ item.catName }}
         </view>
       </scroll-view>
       <scroll-view
@@ -27,23 +27,23 @@
         <view
           class="right-title"
           v-for="item in cateListl2[active]"
-          :key="item.cat_id"
+          :key="item.catId"
         >
-          / {{ item.cat_name }} /
+          / {{ item.catName }} /
           <view class="right-grid">
             <view
               class="right-item"
               v-for="item2 in item.children"
-              :key="item2.cat_id"
+              :key="item2.catId"
               @click="goToFloorDate(item2)"
             >
               <image
-                :src="item2.cat_icon"
+                :src="item2.catIcon"
                 class="right-item-img"
                 mode="aspectFit"
               />
               <text class="right-item-text">
-                {{ item2.cat_name }}
+                {{ item2.catName }}
               </text>
             </view>
           </view>
@@ -76,7 +76,8 @@ export default {
   },
   methods: {
     async getCateList() {
-      const { data: res } = await this.$http.get("/api/public/v1/categories");
+      const { data: res } = await this.$http.get("/admin/category");
+      console.log(res);
       if (res.meta.status !== 200) return uni.$showMsg();
       this.cateList = res.message;
       this.cateListl2 = res.message.map((item) => item.children);

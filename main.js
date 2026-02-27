@@ -9,7 +9,7 @@ export function createApp() {
   app.use(store);
   app.mount("#app");
   app.config.globalProperties.$http = $http;
-  $http.baseUrl = "https://api-hmugo-web.itheima.net";
+  $http.baseUrl = "http://192.168.1.171:8080";
   // 这里$http不负责处理loading，只负责发送请求(loding等方法需要通过uni.showLoading等方法调用)
   // console.log(uni.getStorageSync("token"));
   $http.beforeRequest = function (options) {

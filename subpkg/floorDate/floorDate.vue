@@ -27,6 +27,9 @@ export default {
       const res = await this.$http.get(
         "/api/public/v1/goods/search",
         this.queryObj,
+        {
+          baseUrl: 'https://api-hmugo-web.itheima.net',
+        }
       );
       cb && cb()
       console.log(res);

@@ -88,9 +88,14 @@ export default {
       });
     },
     async getGoodsDetail(goods_id) {
-      const res = await this.$http.get("/api/public/v1/goods/detail", {
-        goods_id,
-      });
+      const res = await this.$http.get(
+        "/api/public/v1/goods/detail",
+        {goods_id},
+        {
+          baseUrl: 'https://api-hmugo-web.itheima.net',
+        }
+      ); 
+      console.log(res);
       if (res.statusCode !== 200) return uni.$http.showMsg("获取商品详情失败");
       // 处理商品介绍中的HTML标签
       res.data.message.goods_introduce = res.data.message.goods_introduce.replace(/<img/g, '<img style="display:block;margin:0 auto;"').replace(/webp/g, 'jpg');
